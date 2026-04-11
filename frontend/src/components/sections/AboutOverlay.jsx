@@ -1,8 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { motion, useScroll, useTransform, animate, useInView } from 'framer-motion';
+import { motion, animate, useInView } from 'framer-motion';
+import { Activity, TrendingUp, Clock } from 'lucide-react';
 import Container from '../ui/Container';
 
-const AnimatedCounter = ({ value, duration = 2 }) => {
+const AnimatedCounter = ({ value, duration = 2, suffix = "", prefix = "" }) => {
   const [count, setCount] = useState(0);
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true });
@@ -18,71 +19,98 @@ const AnimatedCounter = ({ value, duration = 2 }) => {
     }
   }, [value, isInView, duration]);
 
-  return <span ref={ref}>{count}</span>;
+  return <span ref={ref}>{prefix}{count}{suffix}</span>;
 };
 
+const MetricCard = ({ icon: Icon, value, suffix, prefix, title, description, index }) => (
+  <motion.div
+    initial={{ opacity: 0, y: 30 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    viewport={{ once: true, margin: "-50px" }}
+    transition={{ duration: 0.8, delay: index * 0.1 }}
+    whileHover={{ y: -5, transition: { duration: 0.3 } }}
+    className="relative bg-[#0f0f0f] p-8 rounded-[2rem] border border-white/5 overflow-hidden group flex flex-col items-start min-h-[260px]"
+  >
+    {/* Decoration Pattern - Subtle Circles/Waves */}
+    <div className="absolute top-0 right-0 w-32 h-32 bg-accent/5 rounded-full blur-3xl -mr-16 -mt-16 pointer-events-none" />
+    <div className="absolute bottom-0 left-0 w-24 h-24 bg-white/5 rounded-full blur-2xl -ml-12 -mb-12 pointer-events-none" />
+
+    <div className="relative z-10 flex flex-col h-full w-full">
+      <div className="w-12 h-12 rounded-2xl bg-white/5 flex items-center justify-center mb-6 group-hover:bg-accent/10 transition-colors duration-500">
+        <Icon size={20} className="text-white group-hover:text-accent transition-colors" />
+      </div>
+      
+      <div className="flex flex-col mb-4">
+        <p className="text-5xl font-black tracking-tighter mb-1 font-outfit">
+          {prefix ? "" : (suffix === "+" ? "" : (suffix === "%" ? "+" : ""))}
+          <AnimatedCounter value={value} suffix={suffix} prefix={prefix} />
+        </p>
+        <p className="text-white/20 font-bold uppercase tracking-[0.2em] text-[10px]">
+          {title}
+        </p>
+      </div>
+
+      <p className="text-white/40 text-[11px] leading-relaxed font-light mt-auto">
+        {description}
+      </p>
+    </div>
+  </motion.div>
+);
+
 const AboutOverlay = () => {
-  const { scrollYProgress } = useScroll();
-  const imageScale = useTransform(scrollYProgress, [0.1, 0.4], [1, 1.1]);
+  const metrics = [
+    {
+      id: 1,
+      icon: Activity,
+      value: 300,
+      suffix: "%",
+      title: "MORE VIEWS",
+      description: "High quality videos signal value to the algorithm. We optimize pacing to keep buyers watching."
+    },
+    {
+      id: 2,
+      icon: TrendingUp,
+      value: 100,
+      suffix: "M+",
+      title: "VIEWS",
+      description: "Organic views generated for our partner clients across TikTok, Reels, and YouTube Shorts."
+    },
+    {
+      id: 3,
+      icon: Clock,
+      value: 28,
+      prefix: "24-",
+      suffix: "h",
+      title: "TURNAROUND",
+      description: "We move at the speed of social. Get your fully edited, QC-checked videos back in 1-2 business days."
+    }
+  ];
 
   return (
-    <section id="about" className="py-16 bg-black min-h-[70vh] flex items-center overflow-hidden border-b border-white/5">
-      <Container>
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center max-w-5xl mx-auto">
-          {/* Image Shutter (Vertical) */}
-          <motion.div
-            initial={{ y: -60, opacity: 0, filter: "blur(10px)" }}
-            whileInView={{ y: 0, opacity: 1, filter: "blur(0px)" }}
-            viewport={{ once: true, margin: "-50px" }}
-            transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
-            className="relative aspect-[4/5] md:aspect-square rounded-2xl overflow-hidden glass p-3 will-change-transform gpu max-w-sm mx-auto"
+    <section id="about" className="py-24 bg-black border-b border-white/5">
+      <Container className="max-w-[1600px] px-8 md:px-12 lg:px-16">
+        <div className="mb-16">
+          <motion.p 
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            className="text-white/30 font-bold uppercase tracking-widest text-[10px] mb-2"
           >
-             <div className="absolute inset-0 bg-accent/20 mix-blend-overlay z-10" />
-             <motion.img 
-                style={{ scale: imageScale }}
-                src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=800&q=80" 
-                alt="Humayun Profile" 
-                className="w-full h-full object-cover rounded-2xl grayscale hover:grayscale-0 transition-all duration-1000 gpu"
-                decoding="async"
-                loading="lazy"
-             />
-          </motion.div>
+            REAL RESULTS
+          </motion.p>
+          <motion.h2 
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            className="text-4xl md:text-6xl font-black tracking-tighter uppercase leading-[0.85]"
+          >
+            Better Videos.<br />
+            <span className="text-white/20">Better Sales.</span>
+          </motion.h2>
+        </div>
 
-          {/* Text Shutter (Vertical) */}
-          <motion.div
-            initial={{ y: 60, opacity: 0, filter: "blur(10px)" }}
-            whileInView={{ y: 0, opacity: 1, filter: "blur(0px)" }}
-            viewport={{ once: true, margin: "-50px" }}
-            transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1], delay: 0.1 }}
-            className="will-change-transform gpu pr-0 lg:pr-12"
-          >
-            <p className="text-accent font-bold tracking-widest uppercase text-[10px] mb-4">The Story So Far</p>
-            <h2 className="text-4xl md:text-5xl lg:text-5xl font-bold tracking-tighter mb-4 leading-[0.9]">
-              EVOLVING<br />
-              <span className="text-gradient">THROUGH MOTION</span>
-            </h2>
-            <div className="space-y-4 text-white/50 text-sm md:text-base font-light leading-relaxed">
-              <p>
-                My journey began in 2018, fueled by a obsession with how light and movement 
-                interact to tell a story.
-              </p>
-              <p>
-                As a hybrid creative specializing in both Graphic Design and Video Editing, 
-                I bridge the gap between static brand identity and high-impact motion content.
-              </p>
-            </div>
-            
-            <div className="mt-8 grid grid-cols-2 gap-4 border-t border-white/10 pt-6">
-              <div>
-                <p className="text-3xl font-bold font-outfit"><AnimatedCounter value={150} />+</p>
-                <p className="text-[10px] uppercase tracking-widest text-white/30">Projects Delivered</p>
-              </div>
-              <div>
-                <p className="text-3xl font-bold font-outfit"><AnimatedCounter value={50} />+</p>
-                <p className="text-[10px] uppercase tracking-widest text-white/30">Global Clients</p>
-              </div>
-            </div>
-          </motion.div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-6xl">
+          {metrics.map((metric, index) => (
+            <MetricCard key={metric.id} {...metric} index={index} />
+          ))}
         </div>
       </Container>
     </section>

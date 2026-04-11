@@ -2,129 +2,138 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { Check } from 'lucide-react';
 import Container from '../ui/Container';
-import Button from '../ui/Button';
 
 const packages = [
   {
-    name: "Starter",
-    price: "500",
-    description: "Perfect for single project highlights or quick social clips.",
+    name: "TRIAL",
+    price: "50",
+    period: "/one-time",
+    description: "Experience the quality. Send us one raw property walkthrough.",
     features: [
-      "10 Professional Edits",
-      "Color Grading",
-      "Sound Design",
-      "2 Revisions per edit",
-      "48-hour Turnaround"
-    ]
-  },
-  {
-    name: "Pro",
-    price: "900",
-    popular: true,
-    description: "Ideal for active creators needing consistent high-quality content.",
-    features: [
-      "20 Professional Edits",
-      "Premium Color Grading",
-      "Sound Design & Mixing",
+      "1 High-Quality edit",
       "Unlimited Revisions",
-      "Priority Support",
-      "Save $100"
-    ]
+      "48-72 Hour Turnaround",
+      "QC specialist"
+    ],
+    cta: "SUBSCRIBE"
   },
   {
-    name: "Elite",
-    price: "1300",
-    description: "Full service production for high-stakes cinematic projects.",
+    name: "STARTER",
+    price: "500",
+    period: "/5 videos",
+    description: "Perfect for the consistent agent listing 1-2 homes a month.",
     features: [
-      "30 Professional Edits",
-      "Advanced VFX Support",
-      "Cinematic Soundscapes",
-      "1-on-1 Strategy Calls",
-      "Whitelabel Delivery",
-      "Save $200"
-    ]
+      "5 Videos ($100/video)",
+      "Unlimited Revisions",
+      "24-48hrs turnaround",
+      "QC checked",
+      "Private slack channel"
+    ],
+    cta: "SUBSCRIBE"
+  },
+  {
+    name: "GROWTH",
+    price: "800",
+    period: "/10 videos",
+    popular: true,
+    description: "High volume for teams or agents dominating the neighborhood.",
+    features: [
+      "10 Videos ($80/video)",
+      "Unlimited Revisions",
+      "24-48hrs turnaround",
+      "Dedicated Editor + QC",
+      "Private Slack Channel"
+    ],
+    cta: "SUBSCRIBE"
+  },
+  {
+    name: "AGENCY XL",
+    price: "2250",
+    period: "/30 videos",
+    description: "Maximum scale for large agencies needing a full backend team.",
+    features: [
+      "30 Videos ($75/video)",
+      "White Label Delivery",
+      "Unlimited Revisions",
+      "Dedicated Editor + QC",
+      "Private slack channel",
+      "Priority 24hr turnaround"
+    ],
+    cta: "BOOK ONBOARDING"
   }
 ];
 
 const PricingSection = () => {
   return (
-    <section id="pricing" className="section-padding bg-black min-h-screen flex flex-col justify-center border-t border-white/5">
+    <section id="pricing" className="py-24 bg-black border-t border-white/5">
       <Container>
-        <div className="mb-20">
-          <p className="text-accent font-bold tracking-widest uppercase text-xs mb-4">Pricing & Packages</p>
-          <h2 className="text-5xl md:text-7xl font-semibold tracking-tighter">FLEXIBLE<br /><span className="text-gradient">EDITION PLANS</span></h2>
+        <div className="text-center mb-16">
+          <p className="text-white/30 font-bold uppercase tracking-[0.3em] text-[9px] mb-3">SCALABLE PACKAGES</p>
+          <h2 className="text-3xl md:text-5xl font-black tracking-tighter uppercase mb-6">Pricing for Scale</h2>
+          <p className="max-w-xl mx-auto text-white/40 font-light leading-relaxed text-xs md:text-sm">
+            From single listings to full agency support. Choose the volume that fits your business.
+          </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch max-w-6xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch max-w-[1400px] mx-auto">
           {packages.map((pkg, index) => (
             <motion.div
               key={index}
-              initial={{ opacity: 0, y: 40 }}
+              initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-50px" }}
-              transition={{ 
-                duration: 0.4, 
-                delay: index * 0.1,
-                ease: [0.33, 1, 0.68, 1] 
-              }}
-              whileHover={{ y: -8, scale: pkg.popular ? 1.03 : 1.01 }}
-              className={`relative glass flex flex-col h-full rounded-3xl border p-8 will-change-transform gpu transition-all duration-500 ${
+              transition={{ duration: 0.5, delay: index * 0.1 }}
+              whileHover={{ y: -5, transition: { duration: 0.3 } }}
+              className={`relative flex flex-col bg-[#0f0f0f] rounded-[2rem] border p-7 transition-all duration-500 ${
                 pkg.popular 
-                  ? 'border-accent/40 shadow-[0_0_30px_rgba(0,242,255,0.1)] scale-[1.02] z-10' 
+                  ? 'border-white shadow-[0_0_40px_rgba(255,255,255,0.05)] scale-[1.02] z-10' 
                   : 'border-white/5'
               }`}
             >
               {pkg.popular && (
-                <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-accent text-black text-[8px] font-black uppercase px-3 py-1 rounded-full tracking-widest z-20">
-                  Most Popular
+                <div className="absolute top-4 right-4 bg-white text-black text-[7px] font-black uppercase px-2 py-0.5 rounded-full tracking-widest z-20">
+                  MOST POPULAR
                 </div>
               )}
               
-              <div className="mb-4">
-                <h3 className="text-lg font-semibold mb-1">{pkg.name}</h3>
+              <div className="mb-6">
+                <h3 className="text-[10px] font-bold text-white/40 tracking-widest mb-3 uppercase">{pkg.name}</h3>
                 <div className="flex items-baseline gap-1">
-                  <span className="text-3xl font-bold font-outfit tracking-tighter">${pkg.price}</span>
-                  <span className="text-white/20 text-[9px] uppercase tracking-widest font-medium">USD</span>
+                  <span className="text-3xl font-black font-outfit tracking-tighter">${pkg.price}</span>
+                  <span className="text-white/20 text-[9px] lowercase tracking-normal font-medium">{pkg.period}</span>
                 </div>
               </div>
 
-              <p className="text-white/40 text-[11px] font-light leading-relaxed mb-6">
+              <p className="text-white/40 text-[10px] font-light leading-relaxed mb-8">
                 {pkg.description}
               </p>
 
-              <div className="space-y-3 mb-8">
+              <div className="space-y-2.5 mb-10">
                 {pkg.features.map((feature, i) => (
-                  <div key={i} className="flex items-center gap-2">
-                    <Check size={12} className="text-accent/60" />
-                    <span className="text-[11px] text-white/60 font-medium tracking-wide">{feature}</span>
+                  <div key={i} className="flex items-center gap-2.5">
+                    <Check size={10} className={pkg.popular ? "text-white" : "text-white/20"} />
+                    <span className={`text-[10px] font-light tracking-wide ${pkg.popular ? 'text-white/80' : 'text-white/40'}`}>
+                      {feature}
+                    </span>
                   </div>
                 ))}
               </div>
 
               <div className="mt-auto">
-                <Button 
-                  variant={pkg.popular ? 'primary' : 'outline'} 
-                  fullWidth 
-                  size="sm"
+                <button 
                   onClick={() => document.getElementById('contact').scrollIntoView({ behavior: 'smooth' })}
+                  className={`w-full py-3.5 rounded-xl text-[9px] font-black tracking-[0.2em] transition-all duration-300 uppercase ${
+                    pkg.popular 
+                      ? 'bg-white text-black hover:bg-white/90' 
+                      : 'border border-white/10 text-white hover:bg-white/5'
+                  }`}
                 >
-                  Choose {pkg.name}
-                </Button>
+                  {pkg.cta}
+                </button>
               </div>
             </motion.div>
           ))}
         </div>
-        
-        {/* Future Scalability Note */}
-        <motion.div 
-           initial={{ opacity: 0 }}
-           whileInView={{ opacity: 1 }}
-           className="mt-20 p-8 glass rounded-3xl border border-white/5 text-center max-w-2xl mx-auto"
-        >
-          <p className="text-white/40 text-sm italic font-light">
-            Need a custom volume or long-term partnership? <button onClick={() => document.getElementById('contact').scrollIntoView({ behavior: 'smooth' })} className="text-accent hover:underline cursor-pointer">Contact me</button> for a tailored proposal.
-          </p>
-        </motion.div>
       </Container>
     </section>
   );

@@ -48,7 +48,7 @@ const Navbar = () => {
 
   return (
     <nav
-      className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 border-b ${
+      className={`fixed top-0 left-0 w-full z-[100] transition-all duration-300 border-b ${
         isScrolled 
           ? 'py-4 glass border-white/10' 
           : 'py-8 bg-transparent border-transparent'
@@ -59,9 +59,9 @@ const Navbar = () => {
           href="/"
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
-          className="text-2xl font-outfit font-bold tracking-tighter"
+          className="text-2xl font-outfit font-bold tracking-tighter flex items-center gap-x-2"
         >
-          HUMAYUN<span className="text-accent text-4xl leading-none">.</span>
+          <div className="w-5 h-5 rounded bg-white flex items-center justify-center shadow-[0_0_10px_rgba(255,255,255,0.3)]"><div className="w-2.5 h-2.5 bg-black rounded-full"></div></div><span className="text-sm tracking-wide leading-none">Reelify</span>
         </motion.a>
 
         {/* Desktop Nav */}

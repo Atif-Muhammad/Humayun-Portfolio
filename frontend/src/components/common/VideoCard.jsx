@@ -52,29 +52,10 @@ const VideoCard = ({ title, category, videoUrl, thumbnailUrl, variant = 'landsca
         }`}
       />
 
-      {/* Info Overlay */}
-      <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex flex-col justify-end p-8">
-        <motion.p
-          initial={{ y: 10, opacity: 0 }}
-          animate={isHovered ? { y: 0, opacity: 1 } : { y: 10, opacity: 0 }}
-          className="text-accent text-sm font-black uppercase tracking-widest mb-2"
-        >
-          {category}
-        </motion.p>
-        <motion.h3
-          initial={{ y: 10, opacity: 0 }}
-          animate={isHovered ? { y: 0, opacity: 1 } : { y: 10, opacity: 0 }}
-          transition={{ delay: 0.1 }}
-          className="text-2xl font-outfit"
-        >
-          {title}
-        </motion.h3>
-      </div>
-
       {/* Play Icon (center) */}
-      <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-        <div className="w-16 h-16 rounded-full glass border border-white/20 flex items-center justify-center group-hover:bg-white group-hover:text-black transition-all duration-300">
-          <Play size={24} fill="currentColor" />
+      <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-20">
+        <div className="w-16 h-16 rounded-full glass bg-white/20 border border-white/30 flex items-center justify-center group-hover:bg-white group-hover:text-black group-hover:scale-110 transition-all duration-500 opacity-80 group-hover:opacity-100 shadow-2xl">
+          <Play size={24} fill="currentColor" strokeWidth={0} />
         </div>
       </div>
     </motion.div>
